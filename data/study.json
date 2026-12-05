@@ -1,0 +1,77 @@
+{
+  "matrices": [
+    {
+      "id": "matrix-1",
+      "shortTitle": "GPT-5.6",
+      "title": "Matrix 1 · GPT-5.6 Luna and Terra",
+      "subtitle": "Role, model, and combined diversity under a 50,000-token per-task ceiling.",
+      "models": "GPT-5.6 Luna / GPT-5.6 Terra",
+      "budget": "50,000 tokens per task",
+      "attempts": "50 tasks · one attempt · no retries · one concurrent task",
+      "tokenMetric": "Mean recorded input + output tokens per task; cached input is included once.",
+      "tokenNote": "These harness totals are recorded usage, not dollar costs.",
+      "summary": "The Terra → Luna model-diverse pair had the highest score at 19/50, seven tasks above the single-agent baseline. Its mean token use was about 2.0× the baseline, so the result did not meet the token-efficiency part of the target.",
+      "rows": [
+        {"name":"Single-agent baseline","detail":"GPT-5.6 Luna","kind":"baseline","passed":12,"tokens":20713,"tokenCoverage":50,"minutes":58.7,"workers":1},
+        {"name":"Homogeneous pair","detail":"GPT-5.6 Luna × 2 · general responsibilities","passed":17,"tokens":42369,"tokenCoverage":50,"minutes":92.6,"workers":1},
+        {"name":"Homogeneous pair","detail":"GPT-5.6 Terra × 2 · general responsibilities","passed":16,"tokens":40958,"tokenCoverage":50,"minutes":66.0,"workers":1},
+        {"name":"Model-diverse pair · Pair 0","detail":"GPT-5.6 Luna → GPT-5.6 Terra","passed":18,"tokens":42440,"tokenCoverage":50,"minutes":68.7,"workers":1},
+        {"name":"Model-diverse pair · Pair 1","detail":"GPT-5.6 Terra → GPT-5.6 Luna","passed":19,"tokens":42280,"tokenCoverage":50,"minutes":66.8,"workers":1},
+        {"name":"Role-diverse pair · Luna","detail":"Implementer → reviewer · same model","passed":18,"tokens":42342,"tokenCoverage":50,"minutes":72.5,"workers":1},
+        {"name":"Role-diverse pair · Terra","detail":"Implementer → reviewer · same model","passed":16,"tokens":40423,"tokenCoverage":50,"minutes":66.5,"workers":1},
+        {"name":"Combined · Pair 0","detail":"Different models and roles · Luna → Terra","passed":14,"tokens":39229,"tokenCoverage":50,"minutes":89.7,"workers":1},
+        {"name":"Combined · Pair 1","detail":"Different models and roles · Terra → Luna","passed":17,"tokens":42612,"tokenCoverage":50,"minutes":65.0,"workers":1}
+      ]
+    },
+    {
+      "id": "matrix-2",
+      "shortTitle": "GPT-6 · 50K",
+      "title": "Matrix 2 · GPT-6 under a strict token ceiling",
+      "subtitle": "Model diversity, role diversity, and their combination, all configured with a 50,000-token per-task ceiling.",
+      "models": "GPT-6 Luna / GPT-5.6 Luna",
+      "budget": "50,000 tokens per task",
+      "attempts": "50 tasks per condition · one attempt · no retries",
+      "tokenMetric": "Mean of the final reported-token count in available task logs.",
+      "tokenNote": "Partial log coverage only (34–49 of 50 tasks); these are not complete cumulative usage or billing totals.",
+      "summary": "The best score tied the GPT-6 single-agent baseline at 20/50. This strict-budget matrix shows no consistent pass-rate advantage from model diversity, role diversity, or combining them. Token means are based on incomplete logs and should be read only as rough indicators.",
+      "rows": [
+        {"name":"Single-agent baseline","detail":"GPT-6 Luna","kind":"baseline","passed":20,"tokens":42807,"tokenCoverage":34,"minutes":124.8,"workers":1},
+        {"name":"Model-diverse pair · Pair 0","detail":"GPT-6 Luna → GPT-5.6 Luna","passed":19,"tokens":40170,"tokenCoverage":48,"minutes":84.4,"workers":1},
+        {"name":"Model-diverse pair · Pair 1","detail":"GPT-5.6 Luna → GPT-6 Luna","passed":20,"tokens":42515,"tokenCoverage":48,"minutes":80.2,"workers":1},
+        {"name":"Role-diverse pair","detail":"GPT-6 Luna implementer → GPT-6 Luna reviewer","passed":18,"tokens":41218,"tokenCoverage":49,"minutes":131.0,"workers":1},
+        {"name":"Combined · Pair 0","detail":"GPT-6 Luna implementer → GPT-5.6 Luna reviewer","passed":19,"tokens":41523,"tokenCoverage":49,"minutes":41.2,"workers":5},
+        {"name":"Combined · Pair 1","detail":"GPT-5.6 Luna implementer → GPT-6 Luna reviewer","passed":14,"tokens":39760,"tokenCoverage":49,"minutes":39.5,"workers":6}
+      ]
+    },
+    {
+      "id": "matrix-3",
+      "shortTitle": "GPT-6 · 1M",
+      "title": "Matrix 3 · GPT-6 with a larger per-task budget",
+      "subtitle": "A follow-up to see how the designs perform with a 1,000,000-token per-task ceiling. This is a ceiling, not an unlimited run.",
+      "models": "GPT-6 Luna / GPT-5.6 Luna",
+      "budget": "1,000,000 tokens per task",
+      "attempts": "50 tasks per condition · one attempt · no retries · 4 concurrent trials for multi-agent runs (3 for baseline)",
+      "tokenMetric": "Mean recorded input + output tokens per task; cached input is included once.",
+      "tokenNote": "Aggregate token totals and per-task means come from recorded run metrics; Harbor did not report dollar cost.",
+      "summary": "Two conditions reached 37/50, seven tasks above the 30/50 baseline. Both used substantially more tokens: about 212K per task for GPT-5.6 Luna → GPT-6 and 271K for the role-diverse GPT-6 pair, compared with about 100K for the single-agent baseline.",
+      "rows": [
+        {"name":"Single-agent baseline","detail":"GPT-6 Luna","kind":"baseline","passed":30,"tokens":99970,"tokenCoverage":50,"minutes":39.9,"workers":3},
+        {"name":"Homogeneous pair","detail":"GPT-6 Luna × 2 · general responsibilities","passed":33,"tokens":201851,"tokenCoverage":50,"minutes":39.3,"workers":4},
+        {"name":"Model-diverse pair · Pair 0","detail":"GPT-6 Luna → GPT-5.6 Luna","passed":35,"tokens":200715,"tokenCoverage":50,"minutes":32.0,"workers":4},
+        {"name":"Model-diverse pair · Pair 1","detail":"GPT-5.6 Luna → GPT-6 Luna","passed":37,"tokens":212277,"tokenCoverage":50,"minutes":36.3,"workers":4},
+        {"name":"Role-diverse pair","detail":"GPT-6 Luna implementer → GPT-6 Luna reviewer","passed":37,"tokens":270567,"tokenCoverage":50,"minutes":42.8,"workers":4},
+        {"name":"Combined · Pair 0","detail":"GPT-6 Luna implementer → GPT-5.6 Luna reviewer","passed":35,"tokens":216191,"tokenCoverage":50,"minutes":34.0,"workers":4},
+        {"name":"Combined · Pair 1","detail":"GPT-5.6 Luna implementer → GPT-6 Luna reviewer","passed":36,"tokens":267141,"tokenCoverage":50,"minutes":39.5,"workers":4}
+      ]
+    }
+  ],
+  "trace": {
+    "task": "astropy__astropy-12907",
+    "matrix": "Matrix 3 · combined Pair 1",
+    "models": "GPT-5.6 Luna implementer → GPT-6 Luna reviewer",
+    "result": "Passed SWE-bench verification (reward 1.0).",
+    "change": "The run summary reports preserving the right-hand child’s correlation matrix in nested compound-model separability, with regression coverage for nested operations and the reported Pix2Sky_TAN() & (Linear1D() & Linear1D()) case.",
+    "checks": "The agent reported compileall and git diff --check passed. Focused pytest could not run because pytest and erfa were unavailable in that task environment.",
+    "sequence": ["Stage 1/2 started and used shell tools", "Stage 2/2 started and used shell tools", "Agent returned a patch summary", "Harbor verifier recorded reward 1.0"]
+  }
+}

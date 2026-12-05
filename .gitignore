@@ -1,0 +1,5 @@
+# Local previews and temporary files
+tmp/
+*.log
+.DS_Store
+Thumbs.db
