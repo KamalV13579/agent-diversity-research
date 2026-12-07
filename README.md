@@ -2,6 +2,8 @@
 
 A static research write-up comparing role diversity and model diversity in coding agents on a fixed subset of SWE-bench Verified.
 
+**Live site:** [https://kamalv13579.github.io/agent-diversity-research/](https://kamalv13579.github.io/agent-diversity-research/)
+
 ## Preview locally
 
 This site uses plain HTML, CSS, and JavaScript; it has no build step or package dependencies. From this directory, run:
@@ -11,12 +13,6 @@ python -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
-
-## Publish with GitHub Pages
-
-The site files are at the repository root. After the first commit is pushed, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. GitHub Pages availability and site visibility can depend on the account plan and repository settings; verify the audience before enabling it.
-
-The repository currently contains the prepared site source. Publishing it to GitHub and enabling Pages are separate actions.
 
 ## Contents
 
